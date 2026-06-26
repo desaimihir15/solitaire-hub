@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  /* MASSIVE PRO-SCALE CARDS (5:7 Ratio) */
+  --card-w: 95px;
+  --card-h: 133px;
+  --radius-card: 10px;
+  
+  /* SPACIOUS OVERLAPS */
+  --stack-up: 36px;
+  --stack-down: 20px;
+  
+  /* THEME: ROYAL BLUE (DEFAULT) */
+  --bg-1: #1e3a8a;
+  --bg-2: #1d4ed8;
+  --bg-3: #1e40af;
+  --header-bg: #0f172a;
+  --panel: rgba(15, 23, 42, 0.6);
+  --panel-border: rgba(255, 255, 255, 0.15);
+  --felt: radial-gradient(circle at 50% 0%, #2563eb 0%, #1d4ed8 40%, #1e3a8a 100%);
+  --accent: #60a5fa;
+  --text-main: #f8fafc;
+  --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="casino"] {
+  --bg-1: #064e3b;
+  --bg-2: #047857;
+  --bg-3: #065f46;
+  --header-bg: #022c22;
+  --felt: radial-gradient(circle at 50% 0%, #10b981 0%, #059669 40%, #047857 100%);
+  --accent: #34d399;
+}
+
+[data-theme="dark"] {
+  --bg-1: #111827;
+  --bg-2: #1f2937;
+  --bg-3: #111827;
+  --header-bg: #030712;
+  --felt: radial-gradient(circle at 50% 0%, #374151 0%, #1f2937 40%, #111827 100%);
+  --accent: #818cf8;
+}
+
+/* RESPONSIVE SCALING */
+@media (max-width: 1024px) {
+  :root { --card-w: 70px; --card-h: 98px; --stack-up: 28px; --stack-down: 16px; }
+}
+@media (max-width: 640px) {
+  :root { --card-w: 52px; --card-h: 73px; --stack-up: 22px; --stack-down: 12px; }
+}
+
+html, body { min-height: 100%; margin: 0; background: var(--bg-1); color: var(--text-main); font-family: system-ui, sans-serif; }
+
+/* SPA CONTAINER */
+.spa-container { max-width: 1600px; margin: 0 auto; padding: 1.5rem; }
+
+/* HEADER & TABS */
+.top-header { background: var(--header-bg); border-bottom: 1px solid var(--panel-border); position: sticky; top: 0; z-index: 50; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+.nav-tab { padding: 0 1rem; height: 100%; display: flex; align-items: center; font-weight: 700; color: rgba(255,255,255,0.6); cursor: pointer; transition: all 0.2s; border-bottom: 3px solid transparent; }
+.nav-tab:hover { color: #fff; }
+.nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ADS */
+.ad-leaderboard { width: 100%; max-width: 728px; height: 90px; margin: 0 auto 1.5rem; background: rgba(0,0,0,0.2); border: 1px dashed rgba(255,255,255,0.2); display: grid; place-items: center; border-radius: 8px; color: rgba(255,255,255,0.5); font-weight: bold; letter-spacing: 2px; }
+.ad-skyscraper { width: 160px; height: 600px; background: rgba(0,0,0,0.2); border: 1px dashed rgba(255,255,255,0.2); display: grid; place-items: center; border-radius: 8px; color: rgba(255,255,255,0.5); font-weight: bold; }
+
+/* FELT BOARD */
+.felt-board { background: var(--felt); border-radius: 16px; box-shadow: var(--shadow-lg); padding: 1.5rem; min-height: 75vh; overflow: auto; border: 1px solid rgba(255,255,255,0.1); }
+
+/* CARDS */
+.pile-slot { width: var(--card-w); height: calc(var(--card-h) + 4px); border-radius: var(--radius-card); background: rgba(0,0,0,0.15); border: 2px dashed rgba(255,255,255,0.2); position: relative; }
+.tableau-pile { position: relative; min-height: 400px; width: var(--card-w); }
+.absolute-card { position: absolute; left: 0; width: var(--card-w); }
+
+.playing-card { width: var(--card-w); height: var(--card-h); border-radius: var(--radius-card); background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: space-between; padding: 6px; position: relative; cursor: pointer; transition: transform 0.1s; border: 1px solid #ccc; }
+.playing-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px rgba(0,0,0,0.4); }
+.playing-card-back { background: radial-gradient(circle, #2563eb, #1e3a8a); border: 2px solid #fff; }
+
+.card-red { color: #dc2626; }
+.card-black { color: #111827; }
+
+.card-corner { font-size: clamp(12px, 1.5vw, 18px); font-weight: 800; line-height: 1; display: flex; flex-direction: column; align-items: center; }
+.card-corner-bottom { transform: rotate(180deg); }
+.card-center-suit { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: clamp(32px, 4vw, 56px); opacity: 0.9; /* 90% Opacity as requested */ }
+.selected-card { outline: 3px solid #facc15; transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
